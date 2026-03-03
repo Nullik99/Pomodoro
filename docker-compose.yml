@@ -1,0 +1,29 @@
+services:
+    app:
+        build: .
+        ports:
+            - '3000:5000'
+        environment:
+            - DB_USER=postgres
+            - DB_PASSWORD=123546
+            - DB_HOST=host.docker.internal
+            - DB=pomodoro_app
+            - DB_PORT=5432
+            - JWT_SECRET=123546
+            - JWT_EXPIRES_IN=10d
+        depends_on:
+            - postgres
+
+    postgres:
+        image: postgres:15-alpine
+        environment:
+            - POSTGRES_USER=postgres
+            - POSTGRES_PASSWORD=123546
+            - POSTGRES_DB=pomodoro_app
+        ports:
+            - '5432:5432'
+        volumes:
+            - postgres_data:/var/lib/postgresql/data
+
+volumes:
+    postgres_data:

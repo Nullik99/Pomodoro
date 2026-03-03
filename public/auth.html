@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Помидорка</title>
+         <link rel="stylesheet" href="auth.css">
+         
+    <body>
+        <h1>Pomodoro Таймер</h1>
+      
+        <h2>Добро Пожаловать {{username}}</h2>
+           <button id="exit">Выход</button>
+        <div>
+
+            <div id="message"></div>
+
+
+        <div>
+            <h2 id="phase">Готов к работе</h2>
+            <label
+                >Минуты:
+                <input type="number" id="minutes" min="0" max="60" value="25"
+            /></label>
+
+            <div id="timers"></div>
+        </div>
+
+        <div>
+            <button id="controlBtn">Старт</button>
+            <button id="resetBtn">Сброс</button>
+        </div>
+       <!-- календпрь -->
+         <h3>Selected: <span id="selectedDate">None</span></h3>
+         <h3>Потрачено:<span id="selectedAllTime">None</span></h3>
+          <button id="sendData">Отправить данные таймера на сервер</button>
+            <!-- модальное окно -->
+        
+        <!-- модальное окно -->
+    <div class="calendar">
+        <div class="header">
+            <button id="prevMonth">◀</button>
+            <span id="currentMonth">мЕСЯЦ</span>
+            <button id="nextMonth">▶</button>
+        </div>
+        
+        <div class="days">
+            <div>Пон</div><div>Вт</div><div>Ср</div><div>Чет</div><div>Пят</div><div>Суб</div><div>Воскр</div>
+        </div>
+        
+        <div class="days" id="calendarDays"></div>
+    </div>
+        <!-- календпрь -->
+           <script type="module" src="./auth.js"></script>
+    </body>
+  
+   
+
+</html>
